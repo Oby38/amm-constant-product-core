@@ -1,0 +1,16 @@
+[package]
+name = "amm-pool"
+version = "0.1.0"
+edition = "2021"
+description = "Soroban constant-product AMM pool (x * y = k)"
+authors = ["Fidelia Labs"]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = "21.0.0"
+
+[dev-dependencies]
+soroban-sdk = { version = "21.0.0", features = ["testutils"] }

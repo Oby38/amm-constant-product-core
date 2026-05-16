@@ -1,0 +1,6 @@
+# Disallow floating-point in Soroban contract code
+disallowed-methods = [
+    { path = "std::i128::pow", reason = "use checked math instead" },
+]
+absolute-paths-max-segments = 4
+too-many-arguments-threshold = 10

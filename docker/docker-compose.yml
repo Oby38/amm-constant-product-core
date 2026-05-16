@@ -1,0 +1,22 @@
+version: "3.9"
+
+services:
+  soroban-rpc:
+    image: stellar/soroban-tools:latest
+    ports:
+      - "8000:8000"
+    environment:
+      - SOROBAN_RPC_URL=${SOROBAN_RPC_URL:-https://rpc-futurenet.stellar.org}
+    command: >
+      rpc
+      --rpc-address 0.0.0.0:8000
+      --network-passphrase "${SOROBAN_NETWORK_PASSPHRASE:-Test SDF Future Network ; October 2022}"
+
+  builder:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: wasm-artifacts
+    volumes:
+      - ../target/wasm32-unknown-unknown/release:/artifacts
+    command: ["cp", "/amm_pool.wasm", "/artifacts/amm_pool.wasm"]

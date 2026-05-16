@@ -1,0 +1,11 @@
+.DS_Store
+target/
+*.wasm
+*.swp
+*.swo
+.idea/
+.vscode/
+*.log
+.env
+soroban-identity-*.json
+soroban-network-*.json
